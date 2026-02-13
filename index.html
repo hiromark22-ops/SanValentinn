@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maylin ❤️</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    font-family: 'Georgia', serif;
+    background: linear-gradient(to bottom, #1a1a2e, #16213e);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+    color:white;
+}
+
+.container{
+    text-align:center;
+    background: rgba(0,0,0,0.6);
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 0 30px rgba(255,105,180,0.6);
+    animation: fadeIn 2s ease-in-out;
+}
+
+h1{
+    font-size:2.2em;
+    color:#ffb6c1;
+}
+
+img{
+    width:250px;
+    border-radius:20px;
+    margin:20px 0;
+    box-shadow:0 0 25px rgba(255,182,193,0.8);
+}
+
+button{
+    padding:12px 25px;
+    font-size:1.1em;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    margin:10px;
+    transition:0.3s;
+}
+
+#yes{
+    background:#ff4e8a;
+    color:white;
+}
+
+#yes:hover{
+    transform:scale(1.1);
+    background:#ff2e6f;
+}
+
+#no{
+    background:white;
+    color:#ff4e8a;
+    position:absolute;
+}
+
+.message{
+    margin-top:20px;
+    font-size:1.5em;
+    display:none;
+    color:#ffd1dc;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+.heart{
+    position:absolute;
+    color:#ff4e8a;
+    animation: float 6s linear infinite;
+    font-size:20px;
+}
+
+@keyframes float{
+    0%{bottom:-10%; opacity:1;}
+    100%{bottom:110%; opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+    <source src="te_esperaba.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+    <h1>Maylin Vilchez ❤️</h1>
+    <p>Desde que llegaste a mi vida todo es más bonito mi princesa ❤️...</p>
+    
+    <img src="maylin.jpg" alt="Maylin">
+
+    <h2>¿Quieres ser mi San Valentín? 💘</h2>
+
+    <button id="yes">Sí, mi amor 💕</button>
+    <button id="no">No 🙈</button>
+
+    <div class="message" id="msg">
+        ❤️ Sabía que dirías que sí ❤️ <br>
+        Gracias por existir mi amor, eres lo más hermoso que me ha pasado, Te amo muchisimo ❤️✨
+    </div>
+</div>
+
+<script>
+const yes = document.getElementById("yes");
+const no = document.getElementById("no");
+const msg = document.getElementById("msg");
+
+yes.addEventListener("click",()=>{
+    msg.style.display="block";
+});
+
+no.addEventListener("mouseover",()=>{
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    no.style.left = x + "px";
+    no.style.top = y + "px";
+});
+
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.style.fontSize = (Math.random() * 50 + 70) + "px"; // Tamaño aleatorio 50px a 80px
+    heart.innerHTML="❤️";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.animationDuration = (Math.random()*3 + 3)+"s";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+}
+
+setInterval(createHeart,400);
+</script>
+
+</body>
+</html>
